@@ -1,0 +1,71 @@
+{
+  "manifest_version": 2,
+  "name": "Sentinela - Busca Única",
+  "version": "1.29.0",
+  "description": "Campo único de busca, lotação na grade e vínculos em lote (expiração e inserção) para o Sentinela (TJMA).",
+  "icons": {
+    "16": "icones/16.png",
+    "48": "icones/48.png",
+    "128": "icones/128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sentinela-busca-unica@extensao",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sistemas.tjma.jus.br/*",
+        "http://sistemas.tjma.jus.br/*"
+      ],
+      "js": [
+        "alerta.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://sistemas.tjma.jus.br/sentinela/*",
+        "http://sistemas.tjma.jus.br/sentinela/*"
+      ],
+      "css": [
+        "tema.css"
+      ],
+      "js": [
+        "tema.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://sistemas.tjma.jus.br/sentinela/*",
+        "http://sistemas.tjma.jus.br/sentinela/*"
+      ],
+      "js": [
+        "dialogos.js",
+        "content.js",
+        "lotacao.js",
+        "vinculos.js",
+        "historico.js",
+        "atalhos.js",
+        "pdf.js",
+        "varios.js"
+      ],
+      "css": [
+        "estilo.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "clipboardRead"
+  ]
+}

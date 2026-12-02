@@ -1,0 +1,1878 @@
+/* Sentinela - Busca Única */
+
+.sbu-oculto {
+  display: none !important;
+}
+
+.sbu-campo {
+  box-sizing: border-box;
+}
+
+.sbu-componente {
+  position: relative;
+}
+
+#sbu-input {
+  width: 100% !important;
+  box-sizing: border-box;
+  padding-right: 120px !important;
+}
+
+.sbu-badge {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font: bold 11px Arial, sans-serif;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: #1b7d86;
+  cursor: pointer;
+  line-height: 14px;
+}
+
+.sbu-badge[hidden] {
+  display: none;
+}
+
+.sbu-badge:hover {
+  filter: brightness(1.15);
+}
+
+.sbu-badge.aviso {
+  background: #c98a00;
+}
+
+.sbu-badge.erro {
+  background: #c0392b;
+}
+
+.sbu-rodape {
+  margin-top: 4px;
+  font: 11px Arial, sans-serif;
+  color: #666;
+  min-height: 14px;
+}
+
+.sbu-msg.ok {
+  color: #1b7d86;
+  font-weight: bold;
+}
+
+.sbu-msg.aviso {
+  color: #a06e00;
+  font-weight: bold;
+}
+
+.sbu-msg.erro {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* ---------- Lotação na grade ---------- */
+
+.sbu-lot {
+  margin-top: 3px;
+  font: 11px Arial, sans-serif;
+  color: #1b6f77;
+  line-height: 14px;
+}
+
+.sbu-lot b {
+  font-weight: bold;
+}
+
+.sbu-lot-mentorh {
+  color: #a06e00;
+}
+
+.sbu-lot-carregando {
+  color: #999;
+  font-style: italic;
+}
+
+.sbu-lot-erro {
+  color: #c0392b;
+}
+
+.sbu-lot-link,
+.sbu-lot-todos {
+  color: #1b7d86;
+  text-decoration: underline;
+  cursor: pointer;
+  font: 11px Arial, sans-serif;
+}
+
+.sbu-lot-todos {
+  font-weight: normal;
+}
+
+.sbu-toggle {
+  float: right;
+  color: #1b7d86;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Vínculos em lote ---------- */
+
+.sbu-lote {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #b9d3d6;
+  border-left: 4px solid #1b7d86;
+  border-radius: 4px;
+  background: #f3f9fa;
+  font: 12px Arial, sans-serif;
+  color: #333;
+  clear: both;
+}
+
+.sbu-lote.sbu-modo-real {
+  border-left-color: #c0392b;
+}
+
+.sbu-lote-linha {
+  margin: 4px 0;
+  line-height: 26px;
+}
+
+.sbu-lote-cont {
+  color: #666;
+}
+
+.sbu-link {
+  color: #1b7d86;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sbu-data {
+  font: 12px Arial, sans-serif;
+  padding: 3px 4px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+}
+
+.sbu-btn {
+  font: bold 12px Arial, sans-serif;
+  color: #fff;
+  background: #1b7d86;
+  border: 0;
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.sbu-btn:hover {
+  filter: brightness(1.12);
+}
+
+.sbu-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sbu-btn-claro {
+  background: #e3eff0;
+  color: #1b6f77;
+  border: 1px solid #b9d3d6;
+  margin-left: 0;
+}
+
+.sbu-sim-rotulo {
+  margin-left: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sbu-modo-real .sbu-sim-rotulo {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.sbu-chk {
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.sbu-vencido {
+  color: #c0392b !important;
+  font-weight: bold;
+}
+
+.sbu-vence-logo {
+  color: #c98a00 !important;
+  font-weight: bold;
+}
+
+.sbu-dica {
+  color: #666;
+  margin: 4px 0 6px;
+  line-height: 16px;
+}
+
+.sbu-aviso {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.sbu-grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 6px 0;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.sbu-grupo {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sbu-grupo.sbu-desab {
+  color: #999;
+  cursor: default;
+}
+
+.sbu-fila {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+  background: #fff;
+}
+
+.sbu-fila th,
+.sbu-fila td {
+  border: 1px solid #d5e3e5;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.sbu-fila th {
+  background: #e3eff0;
+}
+
+.sbu-log {
+  margin-top: 6px;
+}
+
+.sbu-log-linha {
+  padding: 3px 0;
+  border-top: 1px dashed #d5e3e5;
+}
+
+.sbu-log-rotulo {
+  font-weight: bold;
+}
+
+.sbu-log-status.andamento { color: #888; font-style: italic; }
+.sbu-log-status.ok { color: #1b7d86; font-weight: bold; }
+.sbu-log-status.erro { color: #c0392b; font-weight: bold; }
+.sbu-log-status.simulacao { color: #a06e00; font-weight: bold; }
+
+.sbu-log-obs {
+  color: #c0392b;
+  margin: 2px 0 0 12px;
+}
+
+.sbu-log-detalhe summary {
+  cursor: pointer;
+  color: #1b7d86;
+  margin-left: 12px;
+}
+
+.sbu-envio {
+  margin: 4px 0 4px 12px;
+  border-collapse: collapse;
+  font: 11px Consolas, monospace;
+}
+
+.sbu-envio td {
+  border: 1px solid #e0e0e0;
+  padding: 1px 6px;
+  white-space: pre;
+}
+
+.sbu-log-resumo {
+  margin: 8px 0 6px;
+  font-weight: bold;
+}
+
+.sbu-log-resumo.ok { color: #1b7d86; }
+.sbu-log-resumo.erro { color: #c0392b; }
+.sbu-log-resumo.simulacao { color: #a06e00; }
+
+/* ---------- Coluna Objeto recolhida ---------- */
+
+.sbu-obj-oculto {
+  display: none !important;
+}
+
+.sbu-obj-toggle {
+  font: 11px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.sbu-obj-todos {
+  font: normal 11px Arial, sans-serif;
+}
+
+/* ---------- Tabela compacta de vínculos ---------- */
+
+.sbu-vinc {
+  font: 12px Arial, sans-serif;
+  color: #333;
+}
+
+.sbu-tab-topo {
+  text-align: right;
+  margin: 0 0 4px;
+}
+
+.sbu-tab-original {
+  font-size: 11px;
+}
+
+.sbu-tab-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.sbu-tab-busca {
+  width: 220px;
+  padding: 5px 8px;
+  border: 1px solid #b9c6c8;
+  border-radius: 3px;
+  font: 12px Arial, sans-serif;
+}
+
+.sbu-chip {
+  font: 12px Arial, sans-serif;
+  padding: 4px 11px;
+  border: 1px solid #b9d3d6;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b6f77;
+  cursor: pointer;
+}
+
+.sbu-chip.ativo {
+  background: #1b7d86;
+  border-color: #1b7d86;
+  color: #fff;
+}
+
+.sbu-chip-alerta {
+  border-color: #e3a49c;
+  color: #a5281b;
+}
+
+.sbu-tab-ordem {
+  margin-left: auto;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sbu-tab {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font: 12px Arial, sans-serif;
+}
+
+.sbu-tab th {
+  text-align: left;
+  font-weight: bold;
+  padding: 7px 8px;
+  background: #e9eeef;
+  border-bottom: 1px solid #cdd6d8;
+  white-space: nowrap;
+}
+
+.sbu-tab td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e4e9ea;
+  vertical-align: middle;
+}
+
+.sbu-tab-linha:hover td {
+  background: #f2f8f9;
+}
+
+.sbu-tab-par td {
+  background: #fafbfb;
+}
+
+.sbu-tab-chk {
+  width: 22px;
+}
+
+.sbu-tab-sis-rep {
+  color: #aab3b5;
+}
+
+.sbu-tab-data {
+  font-weight: bold;
+}
+
+.sbu-tab-cad {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.sbu-bd {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.sbu-bd-vencido { background: #fbe3e1; color: #a5281b; }
+.sbu-bd-avencer { background: #fdf0d5; color: #8a5a00; }
+.sbu-bd-ativo   { background: #e1f3ec; color: #17694f; }
+.sbu-bd-sem     { background: #eceeee; color: #666; }
+
+.sbu-tab-obj {
+  white-space: nowrap;
+}
+
+.sbu-tab-nada {
+  color: #bbb;
+}
+
+.sbu-tab-th-link {
+  font-weight: normal;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.sbu-tab-acoes {
+  width: 60px;
+  white-space: nowrap;
+}
+
+.sbu-tab-objs td {
+  background: #f6f8f9 !important;
+  font-size: 11px;
+  color: #555;
+  line-height: 18px;
+  padding: 6px 10px;
+}
+
+.sbu-tab-objitem {
+  display: inline-block;
+  margin-right: 16px;
+  white-space: nowrap;
+}
+
+.sbu-tab-objitem b {
+  color: #1b6f77;
+}
+
+.sbu-tab-vazio {
+  text-align: center;
+  color: #888;
+  padding: 16px !important;
+}
+
+.sbu-tab-acoes ul {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sbu-tab-acoes li {
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------- Agrupado por sistema ---------- */
+
+.sbu-tab-sistema td {
+  background: #e9f0f1 !important;
+  border-top: 2px solid #6f878b;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.sbu-tab tbody tr.sbu-tab-sistema:first-child td {
+  border-top: 0;
+}
+
+.sbu-tab {
+  border-bottom: 2px solid #6f878b;
+}
+
+.sbu-tab-sis-nome {
+  font-weight: bold;
+  font-size: 13px;
+  color: #1f3a3e;
+}
+
+.sbu-tab-sis-resumo {
+  margin-left: 10px;
+  font-size: 11px;
+  color: #7a8a8d;
+}
+
+.sbu-tab-resumo-venc {
+  color: #a5281b;
+  font-weight: bold;
+}
+
+.sbu-tab-resumo-aviso {
+  color: #8a5a00;
+  font-weight: bold;
+}
+
+.sbu-tab-grupo {
+  padding-left: 18px !important;
+}
+
+.sbu-tab-ramo {
+  color: #b5c2c4;
+  margin-right: 8px;
+}
+
+.sbu-tab-objs-cel {
+  padding-left: 40px !important;
+}
+
+/* ---------- Histórico do usuário minimizável ---------- */
+
+.sbu-hist-titulo {
+  cursor: pointer;
+  display: inline-block;
+}
+
+.sbu-hist-botao {
+  display: inline-block;
+  margin-left: 12px;
+  font: 12px Arial, sans-serif;
+  color: #1b7d86;
+  text-decoration: underline;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* ---------- Painéis de lote simplificados (v1.9) ---------- */
+
+.sbu-lote {
+  border: 1px solid #d3e2e4;
+  border-left: 1px solid #d3e2e4;
+  background: #f7fbfb;
+  padding: 8px 12px;
+}
+
+.sbu-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbu-barra-cont {
+  color: #1b6f77;
+  margin-right: 6px;
+}
+
+.sbu-barra-rotulo {
+  color: #555;
+}
+
+.sbu-barra .sbu-btn {
+  margin-left: 4px;
+}
+
+.sbu-barra-fim {
+  margin-left: auto;
+}
+
+.sbu-ins-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.sbu-ins-topo .sbu-tab-busca {
+  margin-left: auto;
+}
+
+.sbu-sis-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 2px 12px;
+  max-height: 150px;
+  overflow: auto;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid #dfe8e9;
+  border-radius: 4px;
+}
+
+.sbu-sis-item {
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 22px;
+}
+
+.sbu-sis-blocos:empty {
+  display: none;
+}
+
+.sbu-sis-bloco {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid #dfe8e9;
+  border-left: 3px solid #1b7d86;
+  border-radius: 0 4px 4px 0;
+}
+
+.sbu-sis-bloco-tit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbu-sis-remover {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.sbu-sis-bloco .sbu-grupos {
+  margin: 4px 0 0;
+}
+
+.sbu-ins-rodape {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.sbu-ins-com-escolha .sbu-ins-rodape {
+  display: flex;
+}
+
+.sbu-ins-rodape .sbu-dica {
+  margin: 0;
+}
+
+.sbu-log-status.aviso { color: #a06e00; font-weight: bold; }
+
+.sbu-log > .sbu-btn + .sbu-btn {
+  margin-left: 6px;
+}
+
+/* ---------- Grupos padrão ---------- */
+
+.sbu-sis-acoes {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.sbu-sis-aviso {
+  color: #17694f;
+  font-weight: bold;
+}
+
+.sbu-bd-padrao {
+  background: #e3eff0;
+  color: #1b6f77;
+}
+
+.sbu-estrela {
+  color: #c98a00;
+}
+
+.sbu-grupo-padrao {
+  font-weight: bold;
+}
+
+.sbu-ver-todos {
+  font-size: 11px;
+  align-self: center;
+}
+
+/* ---------- Atalhos: "+" e USUÁRIOS ---------- */
+
+.sbu-mais {
+  color: #4d4d4d !important;
+  text-decoration: none !important;
+}
+
+.sbu-mais:hover {
+  color: #1b7d86 !important;
+}
+
+.sbu-mais-svg {
+  overflow: visible;
+}
+
+.sbu-mais-li {
+  list-style: none;
+}
+
+/* ---------- Cargo e lotações (tela de vínculos), no formato dos campos do sistema ---------- */
+
+.sbu-info-input {
+  width: 100%;
+  box-sizing: border-box;
+  cursor: default;
+}
+
+.sbu-info-input.sbu-info-igual {
+  color: #8a9a9d;
+  font-style: italic;
+}
+
+.sbu-info-input.sbu-info-diferente {
+  color: #8a5a00 !important;
+  font-weight: bold;
+}
+
+.sbu-info-input.sbu-info-erro {
+  color: #c0392b !important;
+}
+
+/* ---------- Data padrão na expiração em lote ---------- */
+
+.sbu-barra .sbu-data {
+  width: auto !important;
+  flex: 0 0 auto;
+  height: auto;
+}
+
+.sbu-data-padrao {
+  font-size: 11px;
+}
+
+.sbu-data-padrao-ok {
+  color: #c98a00;
+  font-weight: bold;
+}
+
+/* ---------- Resultado dos lotes em duas colunas alinhadas ---------- */
+
+.sbu-log-tabela {
+  display: table;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+
+.sbu-log-tabela .sbu-log-linha {
+  display: table-row;
+  padding: 0;
+  border: 0;
+}
+
+.sbu-log-tabela .sbu-log-rotulo,
+.sbu-log-tabela .sbu-log-celula {
+  display: table-cell;
+  padding: 3px 0;
+  border-top: 1px dashed #d5e3e5;
+  vertical-align: top;
+}
+
+.sbu-log-tabela .sbu-log-rotulo {
+  padding-right: 20px;
+  white-space: nowrap;
+}
+
+.sbu-log-tabela .sbu-log-obs {
+  margin-left: 0;
+}
+
+/* Campos de cargo/lotação: fundo de "somente leitura" */
+.sbu-info-input {
+  background-color: #f4f6f6 !important;
+}
+
+
+/* ---------- Objetos abertos: "detalhe" preso ao grupo de cima (v1.13) ---------- */
+
+.sbu-tab-linha.sbu-tab-aberto td {
+  border-bottom-color: transparent;
+}
+
+.sbu-tab .sbu-tab-objs td {
+  background: #ffffff !important;
+  padding: 0 10px 9px 8px;
+  border-bottom: 1px solid #e4e9ea;
+  font-size: 11px;
+  line-height: 18px;
+  color: #5c6b6e;
+}
+
+.sbu-tab .sbu-tab-objs-cel {
+  padding-left: 40px !important;
+}
+
+.sbu-tab-objs-lista {
+  border-left: 2px solid #cfe0e2;
+  padding: 2px 0 2px 12px;
+}
+
+.sbu-tab-objitem {
+  display: inline-block;
+  margin-right: 16px;
+  white-space: nowrap;
+  color: #5c6b6e;
+}
+
+.sbu-tab-objitem b {
+  font-weight: normal;
+}
+
+.sbu-tab-perm {
+  color: #6f9ea3;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+.sbu-tab-obj a {
+  text-decoration: none;
+  border-bottom: 1px dotted #1b7d86;
+}
+
+/* ---------- Objetos na coluna "Objetos", um embaixo do outro (v1.14) ---------- */
+
+.sbu-tab .sbu-tab-objs-cel {
+  padding-left: 8px !important;
+  vertical-align: top;
+}
+
+.sbu-tab-objs-lista {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 12px;
+  row-gap: 1px;
+  border-left: 2px solid #cfe0e2;
+  padding: 2px 0 2px 10px;
+}
+
+.sbu-tab-objnome {
+  color: #4f5f62;
+  white-space: nowrap;
+}
+
+.sbu-tab-objs-lista .sbu-tab-perm {
+  white-space: nowrap;
+}
+
+/* ---------- Tela de vínculos v1.15: documento, filtro de grupos, modo lista ---------- */
+
+.sbu-ins-topo {
+  flex-wrap: wrap;
+}
+
+.sbu-ins-topo .sbu-tab-busca {
+  margin-left: 0;
+  width: 170px;
+}
+
+.sbu-ins-topo .sbu-tab-busca:first-of-type {
+  margin-left: auto;
+}
+
+.sbu-ins-modo {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sbu-doc-tag {
+  display: inline-block;
+  font-size: 9px;
+  line-height: 13px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #fdf0d5;
+  color: #8a5a00;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.sbu-bd-doc {
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+
+.sbu-grupo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.sbu-doc-rotulo {
+  font-size: 10px;
+  color: #8a5a00;
+  margin-left: 2px;
+}
+
+.sbu-doc-input {
+  width: 70px !important;
+  height: 20px !important;
+  padding: 1px 4px !important;
+  font-size: 11px !important;
+  border: 1px solid #e0c48a !important;
+  border-radius: 3px !important;
+  background: #fffaf0 !important;
+  box-sizing: border-box;
+}
+
+/* modo lista: sistemas e grupos um embaixo do outro, em janelinhas com rolagem */
+.sbu-modo-lista .sbu-sis-lista {
+  display: block;
+  max-height: 210px;
+  padding: 2px 0;
+}
+
+.sbu-modo-lista .sbu-sis-item {
+  display: block;
+  padding: 1px 8px;
+  border-bottom: 1px solid #f0f4f4;
+}
+
+.sbu-modo-lista .sbu-sis-item:hover {
+  background: #eef6f7;
+}
+
+.sbu-modo-lista .sbu-sis-bloco .sbu-grupos {
+  display: block;
+  max-height: 180px;
+  overflow: auto;
+  margin-top: 6px;
+  padding: 2px 0;
+  background: #fff;
+  border: 1px solid #dfe8e9;
+  border-radius: 4px;
+}
+
+.sbu-modo-lista .sbu-grupo-item {
+  display: flex;
+  padding: 1px 8px;
+  border-bottom: 1px solid #f0f4f4;
+}
+
+.sbu-modo-lista .sbu-grupo-item:hover {
+  background: #eef6f7;
+}
+
+.sbu-modo-lista .sbu-ver-todos {
+  display: block;
+  padding: 2px 8px;
+}
+
+/* ---------- Botão de copiar nos campos ---------- */
+/* Os campos mantêm o tamanho original; o botão é posicionado (via JS) sobre a borda
+   direita de cada campo, com o fundo do próprio campo. */
+
+.sbu-copiavel {
+  position: relative;
+}
+
+.sbu-copiar {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+  margin: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sbu-fundo-campo, #fff);
+  box-shadow: -6px 0 5px -1px var(--sbu-fundo-campo, #fff);
+  color: #7a8a8d;
+  cursor: pointer;
+  line-height: 0;
+  z-index: 2;
+}
+
+.sbu-copiar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sbu-copiar:hover {
+  color: #1b7d86;
+}
+
+.sbu-copiar.sbu-copiado {
+  color: #17694f;
+}
+
+.sbu-copiar.sbu-copiar-erro {
+  color: #c0392b;
+}
+
+.sbu-info-input.sbu-info-igual {
+  color: #8a9a9d !important;
+}
+
+/* ---------- Botãozinho de copiar na grade de resultados ---------- */
+
+.sbu-copiar-inline {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  margin: 0 0 0 5px;
+  border: 0;
+  background: transparent;
+  color: #7a8a8d;
+  opacity: 0.55;
+  cursor: pointer;
+  vertical-align: -2px;
+  line-height: 0;
+}
+
+.sbu-copiar-inline svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.sbu-copiar-inline:hover {
+  opacity: 1;
+  color: #1b7d86;
+}
+
+.sbu-copiar-inline.sbu-copiado {
+  opacity: 1;
+  color: #17694f;
+}
+
+.sbu-copiar-inline.sbu-copiar-erro {
+  opacity: 1;
+  color: #c0392b;
+}
+
+table.registros td.sbu-td-copiavel {
+  white-space: nowrap;
+}
+
+
+/* ---------- Botão "Colar" e etiqueta lado a lado, dentro da barra de busca ---------- */
+
+.sbu-acoes-input {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sbu-acoes-input .sbu-badge {
+  position: static;
+  transform: none;
+}
+
+.sbu-colar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border: 1px solid #b9cfd2;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b6f77;
+  font: bold 11px Arial, sans-serif;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.sbu-colar svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sbu-colar:hover {
+  background: #e3eff0;
+}
+
+#sbu-input {
+  padding-right: 170px !important;
+}
+
+/* ---------- v1.19 ---------- */
+
+/* "×" para limpar os campos de filtro/busca */
+.sbu-limpavel {
+  position: relative;
+  display: inline-block;
+}
+
+.sbu-limpavel > input {
+  padding-right: 22px !important;
+}
+
+.sbu-x {
+  border: 0;
+  background: transparent;
+  color: #7d8f92;
+  font: bold 15px/1 Arial, sans-serif;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 50%;
+}
+
+.sbu-x:hover {
+  color: #a5281b;
+  background: #eef3f4;
+}
+
+.sbu-limpavel > .sbu-x {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+}
+
+.sbu-limpavel.sbu-tem-texto > .sbu-x {
+  display: block;
+}
+
+.sbu-acoes-input .sbu-x[hidden] {
+  display: none;
+}
+
+.sbu-acoes-input .sbu-x {
+  font-size: 18px;
+  height: 22px;
+  width: 22px;
+  padding: 0;
+}
+
+.sbu-ins-topo .sbu-limpavel .sbu-tab-busca,
+.sbu-ins-topo .sbu-limpavel .sbu-tab-busca:first-of-type {
+  margin-left: 0;
+}
+
+.sbu-ins-topo .sbu-ins-filtro1 {
+  margin-left: auto;
+}
+
+/* seleção fora do filtro */
+.sbu-barra-ocultos {
+  font-weight: normal;
+  color: #8a5a00;
+}
+
+/* Sistemas padrão (pacote) */
+.sbu-pacote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 6px;
+  font: 12px Arial, sans-serif;
+}
+
+.sbu-pacote-btn .sbu-pacote-cont {
+  font-weight: normal;
+  opacity: 0.85;
+}
+
+.sbu-pacote-lista {
+  flex-basis: 100%;
+  background: #fff;
+  border: 1px solid #d3e2e4;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.sbu-pacote-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #e1eaeb;
+}
+
+.sbu-pacote-item b {
+  min-width: 130px;
+  color: #1b4a50;
+}
+
+.sbu-pacote-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #eef6f7;
+  border: 1px solid #cfe1e3;
+  border-radius: 10px;
+  padding: 1px 4px 1px 8px;
+}
+
+.sbu-pacote-x {
+  color: #7d8f92 !important;
+  text-decoration: none !important;
+  font-weight: bold;
+  padding: 0 4px;
+  border-radius: 50%;
+}
+
+.sbu-pacote-x:hover {
+  color: #a5281b !important;
+  background: #fff;
+}
+
+.sbu-pacote-tirar {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.sbu-pacote-pe {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 5px;
+}
+
+/* Histórico: "expandir" com cara de botão (como os filtros "Vencidos") */
+.sbu-hist-botao {
+  font: 12px Arial, sans-serif;
+  padding: 4px 11px;
+  border: 1px solid #b9d3d6;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b6f77 !important;
+  text-decoration: none !important;
+  line-height: normal;
+}
+
+.sbu-hist-botao:hover {
+  background: #e3eff0;
+}
+
+/* Tela do usuário: Servidor, Status e Múltiplos Fatores na mesma linha */
+.sbu-campo-linha {
+  width: auto !important;
+  margin-right: 18px !important;
+}
+
+/* Botão de baixo ("Alterar"/"Inserir") dentro da caixa, no canto inferior direito */
+.box_botoes_inferior.sbu-botoes-dentro {
+  position: static !important;
+  float: none !important;
+  clear: both !important;
+  display: flow-root !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.box_botoes_inferior.sbu-botoes-dentro .botao_lista {
+  float: right !important;
+  position: static !important;
+  margin: 0 !important;
+}
+
+/* Botão para ir entre as telas do usuário e de vínculos */
+#funcoes .sbu-nav-lista {
+  margin-right: 6px;
+}
+
+/* sem o lápis, a lixeira fica sozinha: sem separador sobrando */
+.sbu-tab-acoes li.sbu-acao-unica {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ---------- v1.20 ---------- */
+
+/* linhas da tabela compacta: clicar em qualquer lugar marca */
+.sbu-tab tr.sbu-linha-clicavel {
+  cursor: pointer;
+}
+
+.sbu-tab tr.sbu-tab-linha.sbu-linha-clicavel:hover td {
+  background: #f1f8f8 !important;
+}
+
+.sbu-tab tr.sbu-tab-linha:has(.sbu-chk:checked) td {
+  background: #e8f4f5 !important;
+}
+
+/* remover selecionados */
+.sbu-barra-sep {
+  width: 1px;
+  align-self: stretch;
+  background: #cfdcde;
+  margin: 0 4px;
+}
+
+.sbu-btn.sbu-btn-perigo {
+  background: #fff !important;
+  color: #a5281b !important;
+  border: 1px solid #e0a39b !important;
+}
+
+.sbu-btn.sbu-btn-perigo:hover:not(:disabled) {
+  background: #fbeceb !important;
+}
+
+/* botões pequenos dos perfis */
+.sbu-perfil-botoes {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.sbu-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: bold 11px Arial, sans-serif;
+  padding: 5px 9px;
+  border: 1px solid #1b7d86;
+  border-radius: 4px;
+  background: #1b7d86;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sbu-mini-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.sbu-mini-btn.sbu-perfil-salvar {
+  background: #fff;
+  color: #1b6f77;
+}
+
+.sbu-mini-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.sbu-mini-btn.sbu-perfil-salvar:hover {
+  background: #e3eff0;
+}
+
+.sbu-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* barra de perfis */
+.sbu-perfis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin: 0 0 6px;
+  font: 12px Arial, sans-serif;
+}
+
+.sbu-perfis-rotulo {
+  color: #555;
+  margin-right: 2px;
+}
+
+.sbu-perfis .sbu-chip {
+  padding: 3px 10px;
+}
+
+.sbu-perfil-cont {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.sbu-perfil-novo {
+  border-style: dashed !important;
+}
+
+.sbu-perfis .sbu-link {
+  font-size: 11px;
+}
+
+/* grupo que o usuário já tem: clicável, com etiqueta */
+.sbu-grupo-ja .sbu-ja-tag {
+  font-size: 10px;
+  color: #7a8a8c;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.sbu-desmarcar {
+  margin-left: auto;
+  margin-right: 10px;
+  font-size: 11px;
+}
+
+/* perfil em lista suspensa (v1.22) */
+.sbu-perfil-select {
+  font: 12px Arial, sans-serif;
+  padding: 4px 6px;
+  border: 1px solid #b9c6c8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1b4a50;
+  max-width: 170px;
+  cursor: pointer;
+}
+
+.sbu-perfil-botoes {
+  align-items: center;
+}
+
+.sbu-ins-topo {
+  gap: 8px;
+}
+
+.sbu-ins-topo .sbu-limpavel .sbu-tab-busca {
+  width: 110px; /* + espaço do "×" e bordas ≈ 140px; sem mudar a altura do campo */
+}
+
+.sbu-perfil-select {
+  max-width: 150px;
+}
+
+/* o painel "Vincular vários sistemas" esconde o "Inserir" de baixo (vence a regra acima) */
+.box_botoes_inferior.sbu-botoes-dentro.sbu-oculto {
+  display: none !important;
+}
+
+/* sistema escolhido sem grupo marcado (ao tentar Salvar o perfil) */
+.sbu-sis-bloco.sbu-bloco-sem-grupo {
+  border-color: #e0a39b !important;
+  border-left-color: #c0392b !important;
+  background: #fff7f6 !important;
+}
+
+.sbu-sis-bloco.sbu-bloco-sem-grupo .sbu-sis-bloco-tit b::after {
+  content: "  — marque um grupo";
+  color: #a5281b;
+  font-weight: normal;
+  font-size: 11px;
+}
+
+/* ---------- v1.23 ---------- */
+
+/* "×" no lugar de "remover" / "limpar seleção" */
+.sbu-x.sbu-x-acao {
+  font-size: 17px;
+  line-height: 18px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.sbu-desmarcar,
+.sbu-desmarcar:visited {
+  color: #b3261e !important;
+}
+
+.sbu-desmarcar:hover {
+  color: #8a1c16 !important;
+}
+
+/* lista de perfis em estado neutro ("Selecionar vários") */
+.sbu-perfil-select.sbu-perfil-neutro {
+  color: #6b7b7d;
+}
+
+.sbu-perfil-select option,
+.sbu-perfil-select optgroup {
+  color: #1b4a50;
+  font-style: normal;
+}
+
+/* grupos em grade, alinhados como a lista de sistemas (modo grade) */
+.sbu-ins:not(.sbu-modo-lista) .sbu-sis-bloco .sbu-grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.sbu-ins:not(.sbu-modo-lista) .sbu-grupo-item {
+  min-width: 0;
+  line-height: 22px;
+}
+
+.sbu-ins:not(.sbu-modo-lista) .sbu-grupo-item .sbu-grupo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sbu-ins:not(.sbu-modo-lista) .sbu-grupo-item .sbu-doc-input {
+  width: 60px;
+  flex: none;
+}
+
+.sbu-ins:not(.sbu-modo-lista) .sbu-sis-bloco .sbu-ver-todos,
+.sbu-ins:not(.sbu-modo-lista) .sbu-sis-bloco .sbu-grupos > .sbu-dica {
+  white-space: nowrap;
+}
+
+.sbu-ins:not(.sbu-modo-lista) .sbu-sis-bloco {
+  padding-left: 6px;
+}
+
+/* Histórico: botão "expandir" na mesma linha do título (v1.24) */
+.sbu-hist-linha {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: auto !important;
+  max-width: none !important;
+  white-space: nowrap;
+}
+
+.sbu-hist-linha .sbu-hist-botao {
+  margin-left: 0;
+  flex: none;
+}
+
+/* janela estreita: as barras da extensão quebram linha em vez de passar da borda (v1.25) */
+.sbu-ins-topo,
+.sbu-tab-barra,
+.sbu-barra,
+.sbu-ins-rodape,
+.sbu-perfis {
+  flex-wrap: wrap;
+}
+
+.sbu-ins-topo .sbu-ins-filtro1 {
+  margin-left: auto;
+}
+
+.sbu-tab {
+  max-width: 100%;
+}
+
+/* cargo na grade de resultados (v1.26) */
+.sbu-lot-cargo {
+  color: #555;
+}
+
+.sbu-lot-cargo b {
+  font-weight: normal;
+  color: #7a8a8c;
+}
+
+.sbu-lot-mag {
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #e9eef6;
+  color: #2d4f86;
+}
+
+/* ---------- Atribuir a vários (v1.26) ---------- */
+html.sbu-varios-aberto,
+html.sbu-varios-aberto body {
+  overflow: hidden !important;
+}
+
+.sbu-varios-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(20, 30, 32, 0.55);
+  overflow: auto;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+
+.sbu-varios {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #f4f3f1;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  padding: 14px 18px 18px;
+  font: 12px Arial, sans-serif;
+  color: #222;
+}
+
+.sbu-varios-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dcdcdc;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.sbu-varios-topo h2 {
+  font: bold 17px Arial, sans-serif;
+  color: #1b4a50;
+  margin: 0;
+}
+
+.sbu-varios-fechar {
+  font-size: 24px !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.sbu-varios-sec {
+  background: #fff;
+  border: 1px solid #dfe6e7;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.sbu-varios-h {
+  font: bold 13px Arial, sans-serif;
+  color: #1b4a50;
+  margin: 0 0 8px;
+}
+
+.sbu-varios-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.sbu-varios-linha .sbu-varios-h {
+  margin: 0;
+}
+
+.sbu-varios-busca-caixa {
+  flex: 1 1 380px;
+}
+
+.sbu-varios-busca {
+  width: 100%;
+  box-sizing: border-box;
+  font: 13px Arial, sans-serif;
+  padding: 7px 26px 7px 9px;
+  border: 1px solid #b9c6c8;
+  border-radius: 5px;
+}
+
+.sbu-varios-resultados {
+  margin-top: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.sbu-varios-termo {
+  font-weight: bold;
+  color: #555;
+  margin: 6px 0 2px;
+}
+
+.sbu-varios-usu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 6px;
+  border-bottom: 1px solid #eef1f1;
+  cursor: pointer;
+}
+
+.sbu-varios-usu:hover {
+  background: #f1f8f8;
+}
+
+.sbu-varios-usu-sel {
+  background: #e8f4f5;
+}
+
+.sbu-varios-det {
+  color: #5d6d70;
+}
+
+.sbu-varios-inativo {
+  color: #a5281b;
+  font-weight: bold;
+}
+
+.sbu-varios-sel {
+  margin: 6px 0 10px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.sbu-varios-sel .sbu-varios-usu {
+  cursor: default;
+}
+
+.sbu-varios-sel .sbu-x-acao {
+  margin-left: auto;
+}
+
+.sbu-varios-datas label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sbu-varios-datas {
+  margin-bottom: 8px;
+}
+
+.sbu-varios-painel .sbu-ins {
+  margin: 0;
+}
+
+.sbu-varios-pdf {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.sbu-varios-iframe {
+  position: absolute !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 1200px !important;
+  height: 800px !important;
+  border: 0 !important;
+  visibility: hidden !important;
+}
+
+.sbu-varios-rodape .sbu-ins-rodape {
+  display: flex;
+  margin-top: 6px;
+}
+
+/* "mostrar lotação" / "mostrar cargo" na consulta (v1.27) */
+.sbu-lot-opcoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+  font: 12px Arial, sans-serif;
+  color: #444;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sbu-lot-opcoes.sbu-lot-opcoes-abs {
+  position: absolute;
+  margin: 0;
+  z-index: 2;
+}
+
+.sbu-lot-opcoes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+html.sbu-sem-lotacao .sbu-lot-sentinela,
+html.sbu-sem-lotacao .sbu-lot-mentorh,
+html.sbu-sem-cargo .sbu-lot-cargo,
+html.sbu-sem-lot-cargo .sbu-lot,
+html.sbu-sem-lot-cargo .sbu-lot-todos,
+html.sbu-sem-lot-cargo br:has(+ .sbu-lot-todos) {
+  display: none !important;
+}
+
+/* janelas de confirmação da extensão (v1.28) */
+.sbu-dlg-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(20, 30, 32, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.sbu-dlg {
+  width: min(520px, calc(100% - 24px));
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  padding: 16px 18px 14px;
+  font: 13px/1.45 Arial, sans-serif;
+  color: #222;
+}
+
+.sbu-dlg-texto {
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.sbu-dlg-campo {
+  margin-top: 10px;
+  padding: 7px 9px;
+  font: 13px Arial, sans-serif;
+  border: 1px solid #b9c6c8;
+  border-radius: 5px;
+}
+
+.sbu-dlg-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sbu-dlg-botoes button {
+  font: bold 12px Arial, sans-serif;
+  padding: 7px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid #1b7d86;
+}
+
+.sbu-dlg-ok {
+  background: #1b7d86;
+  color: #fff;
+}
+
+.sbu-dlg-ok.sbu-dlg-perigo {
+  background: #b3261e;
+  border-color: #b3261e !important;
+}
+
+.sbu-dlg-cancelar {
+  background: #fff;
+  color: #1b6f77;
+}

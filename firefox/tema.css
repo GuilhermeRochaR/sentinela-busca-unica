@@ -1,0 +1,255 @@
+/*
+ * Sentinela - Busca Única: tema visual leve
+ * Só arredonda cantos (e realça o campo em foco); não mexe na fonte.
+ * Fica sempre ligado (classe html.sbu-tema, posta pelo tema.js).
+ */
+
+/* ---------- Campos ---------- */
+
+html.sbu-tema input[type="text"],
+html.sbu-tema input[type="password"],
+html.sbu-tema input[type="date"],
+html.sbu-tema input:not([type]),
+html.sbu-tema select,
+html.sbu-tema textarea {
+  border-radius: 4px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.sbu-tema input[type="text"]:focus,
+html.sbu-tema input[type="password"]:focus,
+html.sbu-tema input[type="date"]:focus,
+html.sbu-tema input:not([type]):focus,
+html.sbu-tema select:focus,
+html.sbu-tema textarea:focus {
+  outline: none !important;
+  border-color: #1b7d86 !important;
+  box-shadow: 0 0 0 3px rgba(27, 125, 134, 0.18) !important;
+}
+
+html.sbu-tema input[readonly]:focus {
+  box-shadow: none !important;
+}
+
+/* ---------- Painéis e blocos ---------- */
+
+html.sbu-tema .painel {
+  border-radius: 6px !important;
+}
+
+html.sbu-tema .botao_pesquisar {
+  border-radius: 0 6px 6px 0 !important;
+}
+
+html.sbu-tema .grid,
+html.sbu-tema .container_campos,
+html.sbu-tema .container_check_radio {
+  border-radius: 6px;
+}
+
+html.sbu-tema #data,
+html.sbu-tema .botao_lista input[type="button"],
+html.sbu-tema #funcoes input[type="button"] {
+  border-radius: 4px !important;
+}
+
+/* Botões de ação ("Alterar", "Inserir", "Sair" etc.) */
+html.sbu-tema .box_botoes_inferior a,
+html.sbu-tema #funcoes .botao_lista a,
+html.sbu-tema .usuario-sair,
+html.sbu-tema #logout a {
+  border-radius: 4px !important;
+  transition: filter 0.15s ease;
+}
+
+html.sbu-tema .box_botoes_inferior a:hover,
+html.sbu-tema #funcoes .botao_lista a:hover {
+  filter: brightness(1.08);
+}
+
+/* Menu suspenso (Cadastros / Relatórios) */
+html.sbu-tema #menu .dropdown_pequeno {
+  border-radius: 0 0 6px 6px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+html.sbu-tema #menu > ul > li > a {
+  border-radius: 4px;
+}
+
+/* Barra do usuário logado (canto superior direito) */
+html.sbu-tema #usuario ul {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ---------- Tabelas ---------- */
+
+html.sbu-tema table.registros tbody tr:hover td,
+html.sbu-tema #meuId tbody tr:hover td {
+  background-color: #eef6f7 !important;
+}
+
+html.sbu-tema table.registros th,
+html.sbu-tema #meuId th {
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Mensagens e caixas flutuantes ---------- */
+
+html.sbu-tema div.mensagem,
+html.sbu-tema .tbox .tinner,
+html.sbu-tema .ui-datepicker,
+html.sbu-tema .splitdropdown {
+  border-radius: 6px !important;
+}
+
+/* ---------- Elementos da extensão ---------- */
+
+html.sbu-tema .sbu-lote,
+html.sbu-tema .sbu-fila {
+  border-radius: 6px;
+}
+
+html.sbu-tema .sbu-tab {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+html.sbu-tema .sbu-btn,
+html.sbu-tema .sbu-data,
+html.sbu-tema .sbu-tab-busca {
+  border-radius: 4px !important;
+}
+
+/* ---------- Controles no rodapé (texto e visual) ---------- */
+
+#sbu-rodape-ctl {
+  clear: both;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding-top: 8px;
+  font-size: 11px;
+  color: #7a8a8d;
+}
+
+.sbu-fonte {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sbu-fonte-btn {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid #b9c9cb;
+  border-radius: 4px;
+  background: #fff;
+  color: #1b6f77;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sbu-fonte-btn:hover {
+  background: #e3eff0;
+}
+
+.sbu-fonte-valor {
+  min-width: 36px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#sbu-tema-botao {
+  color: #7a8a8d;
+  text-decoration: none;
+}
+
+#sbu-tema-botao:hover {
+  color: #1b7d86;
+  text-decoration: underline;
+}
+
+/* ---------- Página flexível (janela estreita) ----------
+ * As larguras fixas grandes viram "no máximo o espaço que há" (tema.js). Aqui: os
+ * campos lado a lado descem para a linha de baixo quando ficariam estreitos demais,
+ * nada passa da borda, e a fonte continua do mesmo tamanho. */
+
+html.sbu-flex body,
+html.sbu-flex #wrapper {
+  min-width: 0 !important;
+}
+
+html.sbu-flex .conteudo,
+html.sbu-flex .painel,
+html.sbu-flex #corpo,
+html.sbu-flex #cabecalho,
+html.sbu-flex #faixa_superior,
+html.sbu-flex #rodape {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* campos: cada um com uma largura mínima legível; se não couber, vai para a linha de baixo */
+html.sbu-flex .painel .campo {
+  min-width: 140px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html.sbu-flex .painel .campo input[type="text"],
+html.sbu-flex .painel .campo input:not([type]),
+html.sbu-flex .painel .campo select,
+html.sbu-flex .painel .campo textarea {
+  max-width: 100%;
+}
+
+/* grupos de opções (Status, Ativo...) podem quebrar linha em vez de sair da caixa */
+html.sbu-flex .painel .container_check_radio {
+  max-width: 100%;
+  white-space: normal !important;
+  height: auto !important;
+  box-sizing: border-box;
+}
+
+/* título da tela e botões do topo: quebram linha em vez de sumir */
+html.sbu-flex #barra_titulo {
+  height: auto !important;
+  overflow: visible;
+}
+
+html.sbu-flex #barra_titulo::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+html.sbu-flex #identificacao {
+  max-width: 100%;
+}
+
+/* tabelas largas: rolam dentro da própria caixa, sem empurrar a página */
+html.sbu-flex .grid {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+html.sbu-flex img {
+  max-width: 100%;
+}
+
+/* respiro nas laterais quando a janela é estreita (a interface não encosta nas bordas) */
+html.sbu-flex .conteudo {
+  max-width: calc(100% - 24px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html.sbu-flex .conteudo .conteudo {
+  max-width: 100% !important;
+}

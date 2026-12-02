@@ -1,0 +1,205 @@
+SENTINELA - BUSCA ÚNICA (Chrome / Edge)
+=======================================
+
+COMO INSTALAR
+1. Descompacte o .zip numa pasta fixa (ex.: Documentos\sentinela-busca-unica).
+   Não apague essa pasta depois: o navegador carrega a extensão de lá.
+2. Abra chrome://extensions (no Edge: edge://extensions)
+3. Ligue "Modo do desenvolvedor".
+4. Clique em "Carregar sem compactação" e escolha a pasta (a que tem o manifest.json).
+5. Recarregue o Sentinela.
+
+ATUALIZANDO
+- Descompacte a versão nova por cima da mesma pasta e clique no botão de recarregar
+  da extensão em chrome://extensions. Depois dê F5 no Sentinela.
+
+COMO USAR
+- Cole ou digite no campo único. A etiqueta à direita mostra o que ele entendeu.
+- A busca é feita sozinha: ao colar, na hora; ao digitar ou apagar, assim que você
+  para de digitar por um instante (Enter continua funcionando).
+- A busca não recarrega mais a página: só a grade de resultados é trocada. Assim dá
+  para continuar digitando enquanto ela acontece, sem perder letras. Se a pessoa
+  voltar (botão Voltar) ou atualizar a página, a última busca é refeita sozinha.
+- O cursor fica onde você está digitando. Só depois de COLAR o texto fica
+  selecionado, para o próximo colar substituir.
+- Tecla "/" em qualquer lugar da página leva o cursor para o campo. Esc limpa.
+- Clique na etiqueta para trocar o tipo na mão (CPF > Matrícula > Login > Nome > E-mail).
+- "mostrar campos originais" exibe os campos antigos, se precisar.
+
+REGRAS DE DETECÇÃO
+- Tem @                          -> E-mail
+- Tem letras                     -> Nome (a partir de 3 letras)
+- 11 dígitos (com ou sem pontos) -> CPF (confere os dígitos verificadores)
+- 9 ou 10 dígitos que viram um CPF válido completando zeros à esquerda -> CPF
+- Até 10 dígitos (demais casos)  -> Matrícula
+- Mais de 11 dígitos             -> não busca e avisa
+- Se a busca por CPF ou Matrícula não achar ninguém, tenta de novo no campo Login.
+
+LOTAÇÃO NA GRADE DE RESULTADOS
+- Embaixo do e-mail de cada usuário aparece a Lotação Sentinela (lida da tela do olho).
+- Mouse em cima mostra a data de lotação. Se o MentoRH for diferente, aparece em amarelo.
+- Até 10 resultados carrega sozinho; acima disso, "ver lotação" / "ver todas as lotações".
+- Embaixo da lotação (e do MentoRH, quando diferente) aparece o Cargo/Função, com a
+  etiqueta "magistrado" quando for o caso. Tem botão de copiar como os outros.
+- Ao lado do seletor de quantidade por página ("20") ficam "mostrar lotação" e
+  "mostrar cargo". A escolha fica guardada. Com as duas desmarcadas, a extensão nem
+  abre as telas de detalhe (a busca fica mais leve).
+
+TABELA DE VÍNCULOS ("Sistemas e Grupos")
+- Cada sistema aparece uma vez, com seus grupos indentados embaixo; uma linha escura
+  separa um sistema do outro. O título mostra quantos grupos e quantos estão vencidos.
+- "Expira em" com etiqueta: vencido (vermelho), vence em até 90 dias (amarelo), ativo (verde).
+- Objetos viram um número; clique para abrir: aparecem na coluna Objetos, um embaixo
+  do outro, com as permissões ao lado (L leitura, I inclusão, A atualização, E exclusão).
+- Filtro por texto (com "×" para limpar) e botões Todos / Vencidos / Vencem em 90 dias;
+  "Vencidos primeiro". No filtro dá para pôr vários, separados por vírgula
+  ("salus, tutor"); quando só um sistema (ou grupo) combina, ele é marcado sozinho
+  (depois de uma pausa na digitação, ou na hora ao digitar a vírgula / apertar Enter).
+- Clicar em qualquer lugar da linha marca/desmarca: na linha do sistema, todos os
+  grupos dele; na linha do grupo, só aquele grupo.
+- A seleção continua valendo quando você troca o filtro: dá para filtrar "Digidoc",
+  marcar, filtrar "Salus", marcar, e os dois ficam selecionados. A barra mostra
+  "(N fora do filtro)" quando algum marcado não está aparecendo.
+- A coluna Ações (lápis e lixeira) não aparece nesta tabela: a data muda e a remoção
+  é feita pela seleção. Para usar o lápis ou a lixeira, "mostrar tabela original".
+- "mostrar tabela original" volta à visualização do sistema.
+
+EXPIRAÇÃO EM LOTE
+- Marque vínculos na tabela (a caixinha do sistema marca todos os grupos dele; a do
+  cabeçalho marca todos os visíveis — combine com o botão "Vencidos").
+- Aparece uma barra: "N selecionados · Nova expiração [data] [Aplicar]".
+- DATA PADRÃO: escolha a data e clique em "definir como padrão". Daí em diante a barra
+  já abre com ela ("★ data padrão"). Se mudar a data, aparece "usar padrão (dd/mm/aaaa)"
+  para voltar. "remover padrão" apaga. Se a data padrão já tiver passado, a barra
+  sugere hoje + 3 anos.
+- A extensão pede confirmação, abre cada vínculo por trás, mantém início, "Ativo" e
+  documento, troca só a expiração e confere na tabela se gravou.
+- Sistemas que exigem Documento (ex.: App Portal do Servidor): se o vínculo estiver
+  com o Documento vazio, a extensão envia o documento lembrado para aquele grupo ou
+  "*" (o log avisa quando isso acontece).
+- Quem vence HOJE aparece como "vence hoje" e entra em "Vencem em 90 dias". Se a aba
+  ficar aberta de um dia para o outro, as etiquetas se atualizam sozinhas.
+- "Remover selecionados": pede confirmação (com a lista), faz o mesmo que a lixeira em
+  cada vínculo e depois confere na tela do usuário se saíram mesmo.
+
+VINCULAR VÁRIOS SISTEMAS (tela "Vincular usuário a grupo")
+- Nessa tela os campos "Sistema" e "Grupo" e os botões "Inserir" do Sentinela ficam
+  escondidos (o painel faz esse papel). "mostrar tela original" (acima do painel) traz
+  tudo de volta; clique de novo para voltar ao painel.
+- "Filtrar sistemas" e "Filtrar grupos" no topo do painel (o "×" limpa). Grupos já
+  marcados continuam visíveis mesmo fora do filtro.
+- Vários de uma vez: nos filtros, separe por vírgula ("salus, tutor, digidoc").
+  Quando só um sistema combina com o que foi digitado, ele já é marcado (depois de
+  uma pausa, ou na hora com a vírgula / Enter; nome exato também vale, ex.: "adm").
+  Em "Filtrar grupos", o mesmo marca o grupo dentro de cada sistema escolhido.
+- PERFIS (sistemas padrão): lista suspensa no topo do painel. Ela começa em
+  "Selecionar vários" (nada marcado). Escolher um perfil (Servidor, Magistrado...)
+  já marca os sistemas e grupos dele, no lugar do que estava marcado; voltar para
+  "Selecionar vários" desmarca tudo. Depois de escolher, dá para marcar ou tirar
+  sistemas e grupos à vontade: o perfil só muda se você clicar em "Salvar".
+  "Salvar" grava a seleção atual no perfil escolhido (pede confirmação); com
+  "Selecionar vários", ele pede um nome e cria um perfil novo. Se algum sistema
+  escolhido estiver sem grupo marcado, aparece um aviso e o bloco fica destacado
+  em vermelho: marque os grupos (ou clique no "×" do sistema) e salve de novo.
+  No fim da lista ficam "+ Novo perfil…", "Renomear…" e "Excluir…".
+  Fica guardado neste navegador.
+- Grupos que o usuário já tem aparecem com "já vinculado", mas podem ser marcados
+  (por exemplo, para salvar no perfil). Ao vincular, eles são pulados.
+- "desmarcar todos" (em vermelho, ao lado do botão Vincular) tira todos os sistemas
+  escolhidos; o "×" de cada bloco tira só aquele sistema.
+- No modo grade, os grupos ficam em colunas alinhadas como a lista de sistemas.
+- "ver em lista" / "ver em grade": em lista, sistemas e grupos ficam um embaixo do
+  outro em janelinhas com rolagem (como no sistema antigo). A escolha fica guardada.
+- DOCUMENTO: a extensão pergunta ao Sentinela quais sistemas exigem o campo Documento
+  e marca esses sistemas com "doc" na lista e "exige Documento" no bloco. Nos grupos
+  marcados desses sistemas aparece um campo "Doc.:" já preenchido com "*". O que você
+  digitar fica lembrado para aquele grupo nas próximas vezes. Se um sistema não
+  marcado recusar por falta de Documento, ele passa a ser marcado e o campo aparece.
+  Em qualquer sistema, "informar documento" mostra o campo manualmente.
+- No painel "Vincular vários sistemas", marque quantos sistemas quiser (há um filtro).
+- Para cada sistema marcado aparece um bloco com os grupos dele; marque os desejados.
+  Grupos que o usuário já tem aparecem desabilitados.
+- Datas de início e expiração, "Ativo" e "Documento" vêm do formulário normal acima
+  (o resumo aparece ao lado do botão).
+- "Vincular N grupos em M sistemas" pede confirmação e envia um por vez. Os que
+  falharem continuam marcados, com a mensagem do sistema.
+- GRUPOS PADRÃO: marque os grupos de sempre e clique em "salvar como padrão" no bloco
+  do sistema. Da próxima vez que escolher esse sistema (para qualquer usuário), esses
+  grupos já vêm marcados (★) e o bloco mostra só eles; "mostrar todos (N)" exibe o
+  resto para as exceções. "atualizar padrão" / "limpar padrão" ajustam depois.
+  Os padrões ficam guardados neste navegador.
+- Logo abaixo de "Data de Início / Data de Expiração / Ativo / Documento" aparecem os
+  campos Cargo/Função, Lotação Sentinela e Lotação MentoRH do usuário (só leitura, com a
+  mesma altura e fonte dos outros campos; não vão junto no envio). MentoRH em amarelo quando é diferente; "· MAGISTRADO" no cargo
+  quando for. Mouse em cima mostra o texto completo e a data de lotação.
+
+ATRIBUIR A VÁRIOS (tela Consulta de Usuários, botão no topo, à esquerda da data)
+- Abre uma janela para dar os MESMOS sistemas/grupos a vários usuários de uma vez:
+  1. Usuários: pesquise como na busca principal (CPF, matrícula, nome, login, e-mail)
+     e marque quem vai receber. Para vários de uma vez, separe por vírgula ou cole
+     uma lista (um por linha): quem tiver exatamente 1 resultado já entra sozinho.
+  2. Sistemas e grupos: datas de início e expiração, Ativo, e o mesmo painel
+     "Vincular vários sistemas" (perfis, filtros, Documento).
+  3. Usuários escolhidos: confira, tire quem não deve ("×") e clique em Vincular.
+- Pede confirmação com a lista; para cada usuário abre a tela de vínculos dele por
+  trás, envia cada grupo como o Sentinela faria e confere na tabela dele.
+- Se o usuário JÁ TEM o grupo:
+    · vencido ou vencendo em até 90 dias -> a expiração é RENOVADA para a data
+      escolhida (mantém início, Ativo e Documento; Documento vazio vira "*");
+    · em dia (mais de 90 dias) -> é pulado.
+  No relatório aparece como [RENOVADO] ou [JÁ TINHA].
+- No fim, "Baixar relatório (PDF)" gera um PDF com data/hora, quem fez, parâmetros,
+  grupos e o resultado de cada usuário (CRIADO / JÁ TINHA / ERRO).
+- A lista de sistemas e os grupos vêm de uma tela de vínculos aberta por trás
+  (invisível). Se aparecer "não deu para carregar a lista de sistemas", recarregue.
+
+ATALHOS
+- Na coluna Ações da consulta, o "mais" virou um ícone (+) que vai direto para
+  "Vincular usuário a grupo".
+- No menu do topo há "USUÁRIOS" antes de "CADASTROS", direto para a Consulta de Usuários.
+- No topo da tela do usuário (lápis) há "Atribuir sistemas ›", que abre a tela de
+  vínculos do mesmo usuário; na tela de vínculos há "‹ Cadastro do usuário", que volta.
+- A barra de busca da consulta tem um "×" para limpar o campo.
+
+BOTÃO "COLAR" NA BARRA DE BUSCA
+- Fica à esquerda da etiqueta do tipo (Nome, CPF...). Um clique cola o que estiver
+  copiado (já limpando espaços e quebras de linha) e busca na hora.
+- Na primeira vez o navegador pode pedir permissão para "ler a área de transferência".
+  Se ele não deixar, use Ctrl+V no campo, que continua funcionando igual.
+
+BOTÃO DE COPIAR NOS CAMPOS
+- Ícone de copiar dentro da borda direita dos campos Matrícula, CPF, Nome, Nome de
+  Registro, Login, E-mail, Cargo/Função, Lotação Sentinela e Lotação MentoRH (tela do
+  lápis e tela de vínculos). Clique para copiar; fica verde quando copiou.
+  Em "Lotação MentoRH" que mostra "igual à Sentinela", copia a lotação de verdade.
+- Na grade de resultados da consulta, um botãozinho de copiar aparece ao lado do
+  CPF, Matrícula, Nome, E-mail e Lotação de cada usuário.
+
+TELA DE CADASTRO DO USUÁRIO (lápis)
+- Servidor, Status e "Autenticação de Múltiplos Fatores obrigatória?" ficam na mesma
+  linha; o E-mail ficou mais largo (não fica mais cortado).
+- O botão "Alterar" de baixo fica dentro da caixa, no canto inferior direito (vale
+  também para a tela de editar um vínculo), sem a faixa escura embaixo.
+
+HISTÓRICO DO USUÁRIO (tela do lápis)
+- Clique no título ou no botão "expandir/minimizar". A escolha fica guardada.
+
+JANELA ESTREITA E VISUAL (toda tela do Sentinela)
+- A página se ajusta à largura da janela: com o Chrome na metade da tela (ou ainda
+  mais estreito), a interface ocupa a janela toda, sem faixas vazias nos lados, nada
+  fica cortado e não aparece rolagem para o lado. A fonte não
+  muda de tamanho: quando os campos não cabem lado a lado, eles descem para a linha
+  de baixo. Com a janela larga, a página fica igual ao Sentinela original.
+  (Tabelas muito largas rolam dentro da própria caixa.)
+- Cantos levemente arredondados e foco destacado nos campos, sempre ligados.
+
+BLOQUEIO DO ALERTA "notInMentawai"
+- Faz o mesmo que o script do Tampermonkey (pode desativá-lo lá). Os outros alertas
+  continuam aparecendo normalmente.
+- Também some o aviso "Error / Code: 0 / URL: ...mtw" (aparecia muito no Firefox ao
+  trocar de tela): código 0 só quer dizer que uma consulta foi interrompida porque
+  você saiu da tela antes de ela terminar. Outros erros continuam aparecendo.
+- As confirmações e perguntas da extensão (Salvar perfil, Novo perfil, Remover,
+  Vincular...) usam janelas próprias. Elas funcionam mesmo se alguém marcou no
+  Firefox "Não permitir que sistemas.tjma.jus.br mostre mensagens assim novamente".
+  (Os avisos do próprio Sentinela continuam bloqueados até fechar e abrir a aba.)
