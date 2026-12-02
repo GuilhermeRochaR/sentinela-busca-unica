@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Sentinela - Busca Única",
-  "version": "1.29.0",
+  "version": "1.29.1",
   "description": "Campo único de busca, lotação na grade e vínculos em lote (expiração e inserção) para o Sentinela (TJMA).",
   "icons": {
     "16": "icones/16.png",
