@@ -1,0 +1,121 @@
+# Publica uma versão nova sempre que o número da versão em firefox/manifest.json mudar.
+#  1. assina a extensão do Firefox na Mozilla (canal "não listado", só para vocês);
+#  2. cria a versão (Release) no GitHub com o .xpi (Firefox), o .zip (Chrome) e o updates.json.
+# Precisa dos segredos AMO_JWT_ISSUER e AMO_JWT_SECRET (Settings > Secrets and variables > Actions).
+
+name: Publicar versão
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'firefox/**'
+      - 'chrome/**'
+      - '.github/workflows/publicar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ler a versão
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSAO=$(node -p "require('./firefox/manifest.json').version")
+          echo "versao=$VERSAO" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "existe=sim" >> "$GITHUB_OUTPUT"
+            echo "::notice::A versão $VERSAO já foi publicada. Para publicar de novo, aumente o número da versão em firefox/manifest.json."
+          else
+            echo "existe=nao" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Conferir os segredos da Mozilla
+        if: steps.v.outputs.existe == 'nao'
+        env:
+          ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$ISSUER" ] || [ -z "$SECRET" ]; then
+            echo "::error::Faltam os segredos AMO_JWT_ISSUER e AMO_JWT_SECRET (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Colocar o endereço de atualização no manifest
+        if: steps.v.outputs.existe == 'nao'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "firefox/manifest.json";
+            const m = JSON.parse(fs.readFileSync(p, "utf8"));
+            m.browser_specific_settings.gecko.update_url =
+              `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/latest/download/updates.json`;
+            fs.writeFileSync(p, JSON.stringify(m, null, 2) + "\n");
+            console.log("update_url:", m.browser_specific_settings.gecko.update_url);
+          '
+
+      - name: Assinar na Mozilla (não listada)
+        if: steps.v.outputs.existe == 'nao'
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          npx --yes web-ext@8 sign \
+            --source-dir firefox \
+            --artifacts-dir assinado \
+            --channel unlisted \
+            --approval-timeout 1800000
+
+      - name: Montar os arquivos da versão
+        if: steps.v.outputs.existe == 'nao'
+        run: |
+          V="${{ steps.v.outputs.versao }}"
+          mkdir -p dist
+          XPI=$(ls assinado/*.xpi | head -n 1)
+          cp "$XPI" "dist/sentinela-busca-unica-firefox-$V.xpi"
+          (cd chrome && zip -qr "../dist/sentinela-busca-unica-chrome-$V.zip" .)
+          cat > dist/updates.json <<EOF
+          {
+            "addons": {
+              "sentinela-busca-unica@extensao": {
+                "updates": [
+                  {
+                    "version": "$V",
+                    "update_link": "https://github.com/$GITHUB_REPOSITORY/releases/download/v$V/sentinela-busca-unica-firefox-$V.xpi"
+                  }
+                ]
+              }
+            }
+          }
+          EOF
+          ls -l dist
+
+      - name: Publicar a versão no GitHub
+        if: steps.v.outputs.existe == 'nao'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.versao }}"
+          gh release create "v$V" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Versão $V" \
+            --latest \
+            --notes "Firefox: clique em sentinela-busca-unica-firefox-$V.xpi para instalar (depois atualiza sozinho). Chrome/Edge: baixe o .zip, descompacte e carregue em chrome://extensions (modo do desenvolvedor > Carregar sem compactação)."
